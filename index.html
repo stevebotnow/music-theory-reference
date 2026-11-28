@@ -493,7 +493,7 @@ function renderFretboard(positions, opts = {}) {
 
     // Scale dots keep their original classes; chord maps opt in with
     // pos.dotClass plus an inline --dot color and per-note reach styling.
-    const cls = pos.dotClass || (pos.isRoot ? 'note root' : 'note scale');
+    const cls = (pos.dotClass || (pos.isRoot ? 'note root' : 'note scale')) + (pos.hollow ? ' hollow' : '');
     const r = (pos.radius ?? (pos.isRoot ? 9 : 8)) * sc;
     const op = pos.opacity != null ? ` opacity="${pos.opacity}"` : '';
     const dotStyle = pos.dotVar ? ` style="--dot:${pos.dotVar}"` : '';
