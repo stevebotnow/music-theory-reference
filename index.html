@@ -475,8 +475,9 @@ function renderFretboard(positions, opts = {}) {
   }
 
   const freqFrets = [3, 5, 7, 9, 12, 15, 17, 19, 21, 24];
+  const allFretNumbers = opts.allFretNumbers === true;
   for (let f = fretStart; f <= fretEnd; f++) {
-    if (freqFrets.includes(f)) {
+    if (allFretNumbers || freqFrets.includes(f)) {
       const x = paddingL + cellW * (f - fretStart) + cellW / 2;
       const fretFs = opts.fretNumSize ? ` font-size="${opts.fretNumSize * sc}"` : (sc > 1 ? ` font-size="${10 * sc}"` : '');
       svg += `<text class="fretnum" x="${x}" y="${paddingT - 4 * sc}" text-anchor="middle"${fretFs}>${f}</text>`;
@@ -1333,6 +1334,7 @@ function renderChordNeckCard(key, rootName, quality, opts = {}) {
     labelSize: compact ? 7 : 9,
     strLabelSize: compact ? 8 : 11,
     fretNumSize: compact ? 8 : 10,
+    allFretNumbers: true,
   });
 
   const expandBtn = `<button type="button" class="chord-expand-btn shrink-0 w-7 h-7 inline-flex items-center justify-center rounded-md border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:bg-orange-50 hover:border-orange-300 hover:text-orange-600 dark:hover:bg-orange-950/40 dark:hover:text-orange-400 transition" data-key="${key}" data-chord-root="${rootName}" data-chord-quality="${quality}" data-chord-title="${title}" data-chord-degree="${degree}" aria-label="Expand ${title} diagram" title="Expand diagram">
