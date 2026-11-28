@@ -450,8 +450,8 @@ function renderFretboard(positions, opts = {}) {
 
   const totalFrets = fretEnd - fretStart + 1;
   const paddingL = 30 * sc, paddingR = 14 * sc, paddingT = 18 * sc, paddingB = 18 * sc;
-  const cellW = 36 * sc;
-  const stringH = 22 * sc;
+  const cellW = (opts.cellW ?? 36) * sc;
+  const stringH = (opts.stringH ?? 22) * sc;
   const width = paddingL + cellW * totalFrets + paddingR;
   const height = paddingT + stringH * 5 + paddingB;
 
@@ -470,14 +470,16 @@ function renderFretboard(positions, opts = {}) {
   for (let s = 0; s < 6; s++) {
     const y = paddingT + stringH * s;
     svg += `<line class="str" x1="${paddingL}" y1="${y}" x2="${width - paddingR}" y2="${y}" />`;
-    svg += `<text class="strlabel" x="${paddingL - 8}" y="${y + 4 * sc}" text-anchor="end"${sc > 1 ? ` font-size="${11 * sc}"` : ''}>${stringNames[s]}</text>`;
+    const strFs = opts.strLabelSize ? ` font-size="${opts.strLabelSize * sc}"` : (sc > 1 ? ` font-size="${11 * sc}"` : '');
+    svg += `<text class="strlabel" x="${paddingL - 8}" y="${y + 4 * sc}" text-anchor="end"${strFs}>${stringNames[s]}</text>`;
   }
 
   const freqFrets = [3, 5, 7, 9, 12, 15, 17, 19, 21, 24];
   for (let f = fretStart; f <= fretEnd; f++) {
     if (freqFrets.includes(f)) {
       const x = paddingL + cellW * (f - fretStart) + cellW / 2;
-      svg += `<text class="fretnum" x="${x}" y="${paddingT - 4 * sc}" text-anchor="middle"${sc > 1 ? ` font-size="${10 * sc}"` : ''}>${f}</text>`;
+      const fretFs = opts.fretNumSize ? ` font-size="${opts.fretNumSize * sc}"` : (sc > 1 ? ` font-size="${10 * sc}"` : '');
+      svg += `<text class="fretnum" x="${x}" y="${paddingT - 4 * sc}" text-anchor="middle"${fretFs}>${f}</text>`;
     }
   }
 
@@ -489,14 +491,21 @@ function renderFretboard(positions, opts = {}) {
     const y = paddingT + stringH * ty;
     const x = paddingL + cellW * (pos.fret - fretStart) + cellW / 2;
 
-    const cls = pos.isRoot ? 'note root' : 'note scale';
-    const r = (pos.isRoot ? 9 : 8) * sc;
-    svg += `<circle class="${cls}" cx="${x}" cy="${y}" r="${r}" />`;
+    // Scale dots keep their original classes; chord maps opt in with
+    // pos.dotClass plus an inline --dot color and per-note reach styling.
+    const cls = pos.dotClass || (pos.isRoot ? 'note root' : 'note scale');
+    const r = (pos.radius ?? (pos.isRoot ? 9 : 8)) * sc;
+    const op = pos.opacity != null ? ` opacity="${pos.opacity}"` : '';
+    const dotStyle = pos.dotVar ? ` style="--dot:${pos.dotVar}"` : '';
+    svg += `<circle class="${cls}" cx="${x}" cy="${y}" r="${r}"${dotStyle}${op} />`;
 
     // Label inside dot: every dot shows the actual note name (C, D, E, F#, etc.)
     const labelTxt = pos.noteName ? pos.noteName.replace('b', '♭').replace('#', '♯') : '';
     if (labelTxt) {
-      svg += `<text class="notelabel" x="${x}" y="${y + 3 * sc}" text-anchor="middle"${sc > 1 ? ` font-size="${9 * sc}"` : ''}>${labelTxt}</text>`;
+      const labelCls = pos.hollow ? 'notelabel chord-hollow' : 'notelabel';
+      const labelStyle = pos.dotVar ? ` style="--dot:${pos.dotVar}"` : '';
+      const labelFs = opts.labelSize ? ` font-size="${opts.labelSize * sc}"` : (sc > 1 ? ` font-size="${9 * sc}"` : '');
+      svg += `<text class="${labelCls}" x="${x}" y="${y + 3 * sc}" text-anchor="middle"${labelStyle}${op}${labelFs}>${labelTxt}</text>`;
     }
   }
 
