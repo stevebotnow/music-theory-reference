@@ -44,6 +44,11 @@
   .fb .note.in-root-chord { fill: #10b981; }
   .fb .notelabel { fill: white; font-size: 9px; font-weight: 700; font-family: ui-monospace, monospace; }
 
+  /* Chord tone maps — --dot carries the color (root vs chord tone) */
+  .fb .note.chord { fill: var(--dot, #10b981); }
+  .fb .note.chord.hollow { fill: none; stroke: var(--dot, #10b981); stroke-width: 2; }
+  .fb .notelabel.chord-hollow { fill: var(--dot, #10b981); }
+
   /* Chord diagram */
   .chord-box { background: #f8fafc; border-radius: 6px; padding: 10px; }
   .dark .chord-box { background: #0f172a; }
@@ -93,6 +98,8 @@
      same scale card, which would otherwise re-trigger itself). */
   #scale-modal.open ~ * .scale-expand-btn,
   body:has(#scale-modal.open) .scale-expand-btn { display: none; }
+  #scale-modal.open ~ * .chord-expand-btn,
+  body:has(#scale-modal.open) .chord-expand-btn { display: none; }
   #scale-modal-body .fb { padding: 18px; }
   /* Larger note labels in modal — viewBox is scaled, but CSS font-size is fixed */
   #scale-modal-body .fb .notelabel { font-size: 18px; }
