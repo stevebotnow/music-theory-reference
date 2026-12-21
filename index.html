@@ -752,7 +752,7 @@ function renderChordCard(c, opts = {}) {
   return `
     <div class="chord-box flex flex-col items-center min-w-[100px] px-2 py-2 bg-white dark:bg-slate-900 rounded-lg border ${isHL ? 'border-orange-500 ring-1 ring-orange-500' : 'border-slate-200 dark:border-slate-800'}">
       <div class="font-mono text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">${c.degree || ''}</div>
-      <div class="h-[120px] flex items-center justify-center">
+      <div class="flex items-center justify-center">
         ${c.voicing ? renderChordDiagram(c.voicing) : `<div class="text-xs text-slate-400">—</div>`}
       </div>
       <div class="mt-1 font-mono text-sm font-bold tracking-tight ${isHL ? 'text-orange-500' : ''}">${c.symbol}</div>
@@ -766,7 +766,7 @@ function renderSecondaryChordCard(c) {
   return `
     <div class="chord-box flex flex-col items-center gap-1 px-3 py-2 bg-slate-50 dark:bg-slate-900/60 rounded-lg border border-slate-200 dark:border-slate-800 min-w-[112px]">
       <div class="font-mono text-[11px] font-bold text-slate-500 dark:text-slate-400">${c.label}</div>
-      <div class="h-[104px] flex items-center justify-center">
+      <div class="flex items-center justify-center">
         ${voicing ? renderChordDiagram(voicing) : `<div class="text-xs text-slate-400">—</div>`}
       </div>
       <div class="font-mono text-sm font-semibold">${c.symbol}</div>
