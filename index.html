@@ -262,7 +262,7 @@ const VOICINGS = {
     'Bb': [null, 1, 3, 3, 3, 1],   // x13331 bar 1
     'B':  [null, 2, 4, 4, 4, 2],   // x24442 bar 2
     'C':  [null, 3, 2, 0, 1, 0],   // x32010
-    'Db': [9, 11, 11, 10, 9, 9], // 9-11-11-10-9-9
+    'Db': [null, 1, 3, 3, 3, 1],   // x13331 bar 1
     'D':  [null, null, 0, 2, 3, 2], // xx0232
     'Eb': [null, null, 1, 3, 4, 3], // xx1343
     'E':  [0, 2, 2, 1, 0, 0],    // 022100
@@ -311,7 +311,7 @@ const VOICINGS = {
     'D':  [null, null, 0, 2, 2, 2], // xx0222
     'Eb': [null, null, 1, 3, 3, 3], // xx1333
     'E':  [0, 2, 1, 1, 0, 0],    // 021100
-    'F': [1, 3, 3, 2, 1, 0],  // 133210
+    'F':  [1, 3, 3, 2, 1, 1],    // 133211 bar 1
     'F#': [2, 4, 3, 3, 2, 2],    // 243322 bar 2
     'G':  [3, 2, 0, 0, 0, 2],    // 320002
     'Ab': [4, 6, 5, 5, 4, 4],    // 465544 bar 4
@@ -324,7 +324,7 @@ const VOICINGS = {
     'C':  [null, 3, 5, 3, 4, 3],   // x35343 bar 3
     'Db': [null, 4, 6, 4, 5, 4],   // x46454 bar 4
     'D':  [null, null, 0, 2, 1, 1], // xx0211
-    'Eb': [null, null, 1, 3, 2, 2], // xx1322
+    'Eb': [null, null, 1, 3, 2, 1], // xx1321
     'E':  [0, 2, 0, 0, 0, 0],    // 020000
     'F':  [1, 3, 1, 1, 1, 1],    // 131111 bar 1
     'F#': [2, 4, 2, 2, 2, 2],    // 242222 bar 2
@@ -338,7 +338,7 @@ const VOICINGS = {
     'B':  [null, 2, 3, 4, 3, null],   // x23432 bar 2
     'C':  [null, 3, 4, 5, 4, null],   // x34543 bar 3
     'D':  [null, null, 0, 1, 3, 1], // xx0131
-    'Db': [null, 4, 5, 6, 5, null], // x4565x
+    'Db': [null, null, 1, 2, 4, 2], // xx1242
     'Eb': [null, null, 1, 2, 4, 2], // xx1242
     'E':  [0, 1, 2, 0, null, null], // 012000
     'F':  [1, 2, 3, 1, null, null], // 123100 bar 1
@@ -352,14 +352,14 @@ const VOICINGS = {
     'Bb': [null, 1, 2, 1, 2, null],   // x12121 bar 1
     'B':  [null, 2, 0, 2, 0, 1],   // x20201
     'C':  [null, 3, 4, 3, 4, null],   // x34343 bar 3
-    'D': [null, null, 0, 1, 1, 1], // xx0111
-    'Db': [null, 4, 5, 4, 5, null], // x4545x
-    'Eb': [null, 6, 7, 6, 7, null], // x6767x
+    'D':  [null, null, 0, 1, 0, 1], // xx0101
+    'Db': [null, null, 1, 2, 1, 2], // xx1212
+    'Eb': [null, null, 1, 2, 1, 2], // xx1212
     'E':  [0, 1, 0, 0, null, null], // 010000
     'F':  [1, null, 1, 1, 0, 1], // 1x111
-    'F#': [2, null, 2, 2, 1, null], // 2x221x
-    'G': [3, null, 3, 3, 2, null], // 3x332x
-    'Ab': [4, null, 4, 4, 5, null], // 4x445x
+    'F#': [2, null, 2, 2, 0, 0], // 2x220
+    'G':  [3, null, 3, 3, 1, 1], // 3x331
+    'Ab': [4, null, 4, 4, 2, 2], // 4x442
   },
   sus4: {
     // Sus4 chord shapes
@@ -371,40 +371,19 @@ const VOICINGS = {
     'E':  [0, 2, 2, 2, 0, 0],    // 022200
     'F':  [1, 3, 3, 3, 1, 1],    // 133311 bar 1
     'G':  [3, 3, 0, 0, 1, 3],    // 330013
-    'Db': [null, 4, 6, 6, 7, null], // x4667x
-    'Eb': [null, 6, 8, 8, 9, null], // x6889x
-    'F#': [null, 9, 11, 11, 12, null], // x9-11-11-12x
-    'Ab': [null, 11, 13, 13, 14, null], // x11-13-13-14x
   },
   '7sus4': {
     // 7sus4 chord shapes
     'A':  [null, 0, 2, 0, 3, 0],   // x02030
     'Bb': [null, 1, 3, 1, 4, 1],   // x13141 bar 1
-    'B': [null, 2, 3, 3, 0, 2], // x23302
-    'C': [null, 3, 3, 3, 1, 3], // x33313
+    'B':  [null, 2, 1, 2, 0, 2],   // x21202
+    'C':  [null, 3, 2, 3, 1, 3],   // x32313
     'D':  [null, null, 0, 2, 1, 3], // xx0213
     'E':  [0, 2, 2, 2, 3, 0],    // 022230
     'F':  [1, 3, 1, 3, 1, 1],    // 131311 bar 1
-    'G': [3, 3, 0, 0, 1, 1],  // 330011
-    'Db': [null, 4, 6, 4, 7, 4], // x46474
-    'Eb': [null, 6, 8, 6, 9, 4], // x68694
-    'F#': [null, 9, 11, 9, 12, 2], // x9-11-9-12-2
-    'Ab': [null, 11, 13, 11, 14, 2], // x11-13-11-14-2
+    'G':  [3, 2, 0, 0, 1, 1],    // 320011
   },
 };
-
-// Enharmonic fallback: a chord spelled G# uses the Ab shape, Gb uses the
-// F# shape, and so on. Same pitch classes, so the diagram still reads right.
-const ENHARMONIC = { 'C#':'Db', 'Db':'C#', 'D#':'Eb', 'Eb':'D#', 'F#':'Gb', 'Gb':'F#', 'G#':'Ab', 'Ab':'G#', 'A#':'Bb', 'Bb':'A#', 'E#':'F' };
-
-function voicingFor(root, quality) {
-  const table = VOICINGS[quality];
-  if (!table) return null;
-  if (table[root]) return table[root];
-  const alt = ENHARMONIC[root];
-  if (alt && table[alt]) return table[alt];
-  return null;
-}
 
 // =====================================================================
 //   FRETBOARD MATH
@@ -421,20 +400,10 @@ const PC_NAMES = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
 function noteToPC(note) { return PC_MAP[note]; }
 function isFlatKey(key) { return FLAT_KEYS.has(key); }
 
-// A couple of keys need a spelled-out sharp the generic table can't guess
-// (F# major's 7th degree is E#, not F).
-const KEY_SPELLING = { 'F#': { 5: 'E#' } };
-
 function pcToName(pc, key) {
-  const override = KEY_SPELLING[key] && KEY_SPELLING[key][pc];
-  if (override) return override;
   const sharpName = PC_NAMES[pc];
   if (isFlatKey(key)) {
     return SHARP_TO_FLAT[sharpName] || sharpName;
-    'Db': [null, 4, 6, 4, 7, 4], // x46474
-    'Eb': [null, 6, 8, 6, 9, 4], // x68694
-    'F#': [null, 9, 11, 9, 12, 2], // x9-11-9-12-2
-    'Ab': [null, 11, 13, 11, 14, 2], // x11-13-11-14-2
   }
   return sharpName;
 }
@@ -464,10 +433,6 @@ function getScalePositions(key, scaleName, fretStart = 0, fretEnd = 14) {
         });
       }
     }
-    'Db': [null, 4, 6, 4, 7, 4], // x46474
-    'Eb': [null, 6, 8, 6, 9, 4], // x68694
-    'F#': [null, 9, 11, 9, 12, 2], // x9-11-9-12-2
-    'Ab': [null, 11, 13, 11, 14, 2], // x11-13-11-14-2
   }
   return positions;
 }
@@ -494,18 +459,10 @@ function renderFretboard(positions, opts = {}) {
 
   if (fretStart === 0) {
     svg += `<line class="nut" x1="${paddingL}" y1="${paddingT}" x2="${paddingL}" y2="${paddingT + stringH * 5}" />`;
-    'Db': [null, 4, 6, 4, 7, 4], // x46474
-    'Eb': [null, 6, 8, 6, 9, 4], // x68694
-    'F#': [null, 9, 11, 9, 12, 2], // x9-11-9-12-2
-    'Ab': [null, 11, 13, 11, 14, 2], // x11-13-11-14-2
   }
   for (let i = 0; i <= totalFrets; i++) {
     const x = paddingL + cellW * i;
     svg += `<line class="fret" x1="${x}" y1="${paddingT}" x2="${x}" y2="${paddingT + stringH * 5}" />`;
-    'Db': [null, 4, 6, 4, 7, 4], // x46474
-    'Eb': [null, 6, 8, 6, 9, 4], // x68694
-    'F#': [null, 9, 11, 9, 12, 2], // x9-11-9-12-2
-    'Ab': [null, 11, 13, 11, 14, 2], // x11-13-11-14-2
   }
   // Chord-chart convention: high E at top, low E at bottom (matches the
   // 5 - pos.stringIdx flip below, so the data and labels stay in sync).
@@ -515,10 +472,6 @@ function renderFretboard(positions, opts = {}) {
     svg += `<line class="str" x1="${paddingL}" y1="${y}" x2="${width - paddingR}" y2="${y}" />`;
     const strFs = opts.strLabelSize ? ` font-size="${opts.strLabelSize * sc}"` : (sc > 1 ? ` font-size="${11 * sc}"` : '');
     svg += `<text class="strlabel" x="${paddingL - 8}" y="${y + 4 * sc}" text-anchor="end"${strFs}>${stringNames[s]}</text>`;
-    'Db': [null, 4, 6, 4, 7, 4], // x46474
-    'Eb': [null, 6, 8, 6, 9, 4], // x68694
-    'F#': [null, 9, 11, 9, 12, 2], // x9-11-9-12-2
-    'Ab': [null, 11, 13, 11, 14, 2], // x11-13-11-14-2
   }
 
   const freqFrets = [3, 5, 7, 9, 12, 15, 17, 19, 21, 24];
@@ -530,10 +483,6 @@ function renderFretboard(positions, opts = {}) {
       const fretFs = opts.fretNumSize ? ` font-size="${opts.fretNumSize * sc}"` : (sc > 1 ? ` font-size="${10 * sc}"` : '');
       svg += `<text class="fretnum" x="${x}" y="${numY}" text-anchor="middle"${fretFs}>${f}</text>`;
     }
-    'Db': [null, 4, 6, 4, 7, 4], // x46474
-    'Eb': [null, 6, 8, 6, 9, 4], // x68694
-    'F#': [null, 9, 11, 9, 12, 2], // x9-11-9-12-2
-    'Ab': [null, 11, 13, 11, 14, 2], // x11-13-11-14-2
   }
 
   for (const pos of positions) {
@@ -560,10 +509,6 @@ function renderFretboard(positions, opts = {}) {
       const labelFs = opts.labelSize ? ` font-size="${opts.labelSize * sc}"` : (sc > 1 ? ` font-size="${9 * sc}"` : '');
       svg += `<text class="${labelCls}" x="${x}" y="${y + 3 * sc}" text-anchor="middle"${labelStyle}${op}${labelFs}>${labelTxt}</text>`;
     }
-    'Db': [null, 4, 6, 4, 7, 4], // x46474
-    'Eb': [null, 6, 8, 6, 9, 4], // x68694
-    'F#': [null, 9, 11, 9, 12, 2], // x9-11-9-12-2
-    'Ab': [null, 11, 13, 11, 14, 2], // x11-13-11-14-2
   }
 
   svg += '</svg>';
@@ -633,10 +578,6 @@ function renderChordDiagram(voicing) {
     }
     // String label (always drawn, even for muted)
     svg += `<text class="marker-text" x="${cx}" y="${labelY}" text-anchor="middle">${stringNames[s]}</text>`;
-    'Db': [null, 4, 6, 4, 7, 4], // x46474
-    'Eb': [null, 6, 8, 6, 9, 4], // x68694
-    'F#': [null, 9, 11, 9, 12, 2], // x9-11-9-12-2
-    'Ab': [null, 11, 13, 11, 14, 2], // x11-13-11-14-2
   }
 
   // ---- Nut / start-fret marker ----
@@ -649,30 +590,18 @@ function renderChordDiagram(voicing) {
     // "Nfr" marker on the right — orange so you can spot which fret the
     // chord starts on at a glance.
     svg += `<text class="fret-label" x="${boardRight + 4}" y="${boardTop + 11}" text-anchor="start">${startFret}fr</text>`;
-    'Db': [null, 4, 6, 4, 7, 4], // x46474
-    'Eb': [null, 6, 8, 6, 9, 4], // x68694
-    'F#': [null, 9, 11, 9, 12, 2], // x9-11-9-12-2
-    'Ab': [null, 11, 13, 11, 14, 2], // x11-13-11-14-2
   }
 
   // ---- Vertical string lines ----
   for (let s = 0; s < 6; s++) {
     const x = boardLeft + colW * s;
     svg += `<line class="str" x1="${x}" y1="${boardTop}" x2="${x}" y2="${boardBottom}" />`;
-    'Db': [null, 4, 6, 4, 7, 4], // x46474
-    'Eb': [null, 6, 8, 6, 9, 4], // x68694
-    'F#': [null, 9, 11, 9, 12, 2], // x9-11-9-12-2
-    'Ab': [null, 11, 13, 11, 14, 2], // x11-13-11-14-2
   }
   // ---- Horizontal fret lines (skip the top one when atNut, since it's the nut) ----
   const fretStartRow = atNut ? 1 : 0;
   for (let i = fretStartRow; i <= fretCount; i++) {
     const y = boardTop + rowH * i;
     svg += `<line class="fret" x1="${boardLeft}" y1="${y}" x2="${boardRight}" y2="${y}" />`;
-    'Db': [null, 4, 6, 4, 7, 4], // x46474
-    'Eb': [null, 6, 8, 6, 9, 4], // x68694
-    'F#': [null, 9, 11, 9, 12, 2], // x9-11-9-12-2
-    'Ab': [null, 11, 13, 11, 14, 2], // x11-13-11-14-2
   }
 
   // ---- Pressed-fret dots ----
@@ -687,10 +616,6 @@ function renderChordDiagram(voicing) {
     // Finger number (1–4). Cap at 4.
     const finger = Math.min(v, 4);
     svg += `<text class="finger-label" x="${cx}" y="${cy + 4}">${finger}</text>`;
-    'Db': [null, 4, 6, 4, 7, 4], // x46474
-    'Eb': [null, 6, 8, 6, 9, 4], // x68694
-    'F#': [null, 9, 11, 9, 12, 2], // x9-11-9-12-2
-    'Ab': [null, 11, 13, 11, 14, 2], // x11-13-11-14-2
   }
 
   svg += '</svg>';
@@ -712,19 +637,15 @@ function getDiatonicChords(key) {
       root,
       quality: MAJOR_TRIADS[i],
       symbol: chordName(root, MAJOR_TRIADS[i]),
-      voicing: voicingFor(root, MAJOR_TRIADS[i]),
+      voicing: VOICINGS[MAJOR_TRIADS[i]] && VOICINGS[MAJOR_TRIADS[i]][root] ? VOICINGS[MAJOR_TRIADS[i]][root] : null,
     });
     sevenths.push({
       degree: DIATONIC_DEGREES[i],
       root,
       quality: MAJOR_7THS[i],
       symbol: chordName(root, MAJOR_7THS[i]),
-      voicing: voicingFor(root, MAJOR_7THS[i]),
+      voicing: VOICINGS[MAJOR_7THS[i]] && VOICINGS[MAJOR_7THS[i]][root] ? VOICINGS[MAJOR_7THS[i]][root] : null,
     });
-    'Db': [null, 4, 6, 4, 7, 4], // x46474
-    'Eb': [null, 6, 8, 6, 9, 4], // x68694
-    'F#': [null, 9, 11, 9, 12, 2], // x9-11-9-12-2
-    'Ab': [null, 11, 13, 11, 14, 2], // x11-13-11-14-2
   }
   return { triads, sevenths };
 }
@@ -757,10 +678,6 @@ function getSecondaryChords(key) {
     const target = (start + semitones + 12 * 4) % 12;
     const sharpName = PC_NAMES[target];
     return isFlatKey(key) ? (SHARP_TO_FLAT[sharpName] || sharpName) : sharpName;
-    'Db': [null, 4, 6, 4, 7, 4], // x46474
-    'Eb': [null, 6, 8, 6, 9, 4], // x68694
-    'F#': [null, 9, 11, 9, 12, 2], // x9-11-9-12-2
-    'Ab': [null, 11, 13, 11, 14, 2], // x11-13-11-14-2
   }
 
   const v = noteNames[4]; // 5th degree
@@ -787,14 +704,14 @@ function getSecondaryChords(key) {
   const V7sus4 = chordName(v, '7sus4');
 
   return [
-    { label: 'V/V', desc: 'secondary dominant', symbol: secDom, root: vOverVRoot, quality: '7' },
-    { label: 'ii/V', desc: 'precedes V', symbol: iiOfV, root: iiOverVRoot, quality: 'm7' },
-    { label: 'bVII', desc: 'borrowed', symbol: bVII, root: n(root, -2), quality: 'M' },
-    { label: 'bIII', desc: 'borrowed', symbol: bIII, root: n(root, 3), quality: 'M' },
-    { label: 'bVI', desc: 'borrowed', symbol: bVI, root: n(root, -4), quality: 'M' },
-    { label: 'iv', desc: 'minor (borrowed)', symbol: iv, root: noteNames[3], quality: 'm' },
-    { label: 'IVsus4', desc: 'suspended 4th', symbol: IVsus, root: noteNames[3], quality: 'sus4' },
-    { label: 'V7sus4', desc: 'suspended 4th', symbol: V7sus4, root: v, quality: '7sus4' },
+    { label: 'V/V', desc: 'secondary dominant', symbol: secDom, root: vOverVRoot },
+    { label: 'ii/V', desc: 'precedes V', symbol: iiOfV, root: iiOverVRoot },
+    { label: 'bVII', desc: 'borrowed', symbol: bVII, root: n(root, -2) },
+    { label: 'bIII', desc: 'borrowed', symbol: bIII, root: n(root, 3) },
+    { label: 'bVI', desc: 'borrowed', symbol: bVI, root: n(root, -4) },
+    { label: 'iv', desc: 'minor (borrowed)', symbol: iv, root: noteNames[3] },
+    { label: 'IVsus4', desc: 'suspended 4th', symbol: IVsus, root: noteNames[3] },
+    { label: 'V7sus4', desc: 'suspended 4th', symbol: V7sus4, root: v },
   ];
 }
 
@@ -818,15 +735,11 @@ function renderChordCard(c, opts = {}) {
 }
 
 function renderSecondaryChordCard(c) {
-  const voicing = voicingFor(c.root, c.quality || 'M');
+  const voicing = VOICINGS[c.quality || 'M'] && VOICINGS[c.quality || 'M'][c.root];
   return `
-    <div class="flex flex-col items-center gap-1 px-3 py-2 bg-slate-50 dark:bg-slate-900/60 rounded-lg border border-slate-200 dark:border-slate-800 min-w-[112px]">
-      <div class="font-mono text-[11px] font-bold text-slate-500 dark:text-slate-400">${c.label}</div>
-      <div class="h-[104px] flex items-center justify-center">
-        ${voicing ? renderChordDiagram(voicing) : `<div class="text-xs text-slate-400">—</div>`}
-      </div>
+    <div class="flex items-center gap-2 px-3 py-2 bg-slate-50 dark:bg-slate-900/60 rounded-lg border border-slate-200 dark:border-slate-800 min-w-[140px]">
+      <div class="font-mono text-[11px] font-bold text-slate-500 dark:text-slate-400 min-w-[44px]">${c.label}</div>
       <div class="font-mono text-sm font-semibold">${c.symbol}</div>
-      ${c.desc ? `<div class="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">${c.desc}</div>` : ''}
     </div>
   `;
 }
@@ -884,10 +797,6 @@ function findRootPosition(key) {
   // prefer low E string
   for (let f = 0; f <= 14; f++) {
     if (((STANDARD_TUNING[0] + f) % 12) === rootPC) return { stringIdx: 0, fret: f };
-    'Db': [null, 4, 6, 4, 7, 4], // x46474
-    'Eb': [null, 6, 8, 6, 9, 4], // x68694
-    'F#': [null, 9, 11, 9, 12, 2], // x9-11-9-12-2
-    'Ab': [null, 11, 13, 11, 14, 2], // x11-13-11-14-2
   }
   return null;
 }
@@ -913,26 +822,19 @@ function transposeTabForKey(tabTemplate, key) {
     }
     for (const note of beat.notes) {
       const si = labelToStringIdx[note.line];
-      let fretAbs = note.offset + refFret;
-      // A negative fret would sit below the nut — wrap it up an octave so
-      // the pitch class stays correct (same note, higher up the neck).
-      while (fretAbs < 0) fretAbs += 12;
-      const fretTxt = String(fretAbs);
+      const fretAbs = note.offset + refFret;
+      // Negative frets clamp to "x" (or just leave as ---)
+      const fretTxt = fretAbs < 0 ? '---' : String(fretAbs);
       // Maintain column width
       const cur = results[note.line][results[note.line].length - 1];
       cur.type = 'note';
       cur.data = fretTxt;
     }
-    'Db': [null, 4, 6, 4, 7, 4], // x46474
-    'Eb': [null, 6, 8, 6, 9, 4], // x68694
-    'F#': [null, 9, 11, 9, 12, 2], // x9-11-9-12-2
-    'Ab': [null, 11, 13, 11, 14, 2], // x11-13-11-14-2
   }
 
   // Build output strings with column alignment
   // Each beat is roughly "-XX-" wide (4 chars). For larger frets (10+), make wider.
-  const wrapFret = (f) => { while (f < 0) f += 12; return f; };
-  const maxFret = Math.max(...beats.flatMap(b => b.notes.map(n => wrapFret(n.offset + refFret))), refFret);
+  const maxFret = Math.max(...beats.flatMap(b => b.notes.map(n => n.offset + refFret)).filter(f => f >= 0), refFret);
   const colW = String(maxFret).length === 1 ? 3 : String(maxFret).length + 1;
   const padFret = (f) => {
     const s = String(f);
@@ -946,10 +848,6 @@ function transposeTabForKey(tabTemplate, key) {
       return '-' + padFret(c.data) + '-';
     });
     out.push(`${ln}|${cols.join('')}|`);
-    'Db': [null, 4, 6, 4, 7, 4], // x46474
-    'Eb': [null, 6, 8, 6, 9, 4], // x68694
-    'F#': [null, 9, 11, 9, 12, 2], // x9-11-9-12-2
-    'Ab': [null, 11, 13, 11, 14, 2], // x11-13-11-14-2
   }
   return out.join('\n');
 }
@@ -965,7 +863,7 @@ const LICK_TEMPLATES = [
       { notes: [{ line: 'E', offset: 0 }] },
       { notes: [{ line: 'E', offset: 3 }] },
       { notes: [{ line: 'A', offset: 0 }] },
-      { notes: [{ line: 'A', offset: 2 }] },
+      { notes: [{ line: 'A', offset: 3 }] },
       { notes: [{ line: 'D', offset: 0 }] },
       { notes: [{ line: 'D', offset: 2 }] },
       { notes: [{ line: 'G', offset: 0 }] },
@@ -975,10 +873,6 @@ const LICK_TEMPLATES = [
       { notes: [{ line: 'e', offset: 0 }] },
       { notes: [{ line: 'e', offset: 3 }] },
     ],
-    'Db': [null, 4, 6, 4, 7, 4], // x46474
-    'Eb': [null, 6, 8, 6, 9, 4], // x68694
-    'F#': [null, 9, 11, 9, 12, 2], // x9-11-9-12-2
-    'Ab': [null, 11, 13, 11, 14, 2], // x11-13-11-14-2
   },
   {
     name: 'Blues turnaround lick',
@@ -991,34 +885,31 @@ const LICK_TEMPLATES = [
       { notes: [{ line: 'B', offset: 0 }] },
       { notes: [{ line: 'G', offset: 2 }] },
       { notes: [{ line: 'D', offset: 0 }] },
-      { notes: [{ line: 'A', offset: 2 }] },
+      { notes: [{ line: 'A', offset: 3 }] },
       { notes: [{ line: 'D', offset: 0 }] },
       { notes: [{ line: 'G', offset: 2 }] },
       { notes: [{ line: 'B', offset: 3 }] },
       { notes: [{ line: 'e', offset: 3 }] },
       { notes: [{ line: 'e', offset: 0 }] },
     ],
-    'Db': [null, 4, 6, 4, 7, 4], // x46474
-    'Eb': [null, 6, 8, 6, 9, 4], // x68694
-    'F#': [null, 9, 11, 9, 12, 2], // x9-11-9-12-2
-    'Ab': [null, 11, 13, 11, 14, 2], // x11-13-11-14-2
   },
   {
     name: 'Major arpeggio across strings',
-    description: 'Tonic triad arpeggio (1–3–5–1–3–5) climbing two octaves from the low E root. Substitute into any progression.',
+    description: 'I chord arpeggio (1–3–5–1) played across six strings. Substitute into any progression.',
     positionLabel: 'low E root',
     beats: [
       { notes: [{ line: 'E', offset: 0 }] },     // R
-      { notes: [{ line: 'E', offset: 4 }] },     // M3
-      { notes: [{ line: 'E', offset: 7 }] },     // 5
-      { notes: [{ line: 'D', offset: 2 }] },     // R (octave up)
-      { notes: [{ line: 'D', offset: 6 }] },     // M3
-      { notes: [{ line: 'D', offset: 9 }] },     // 5
+      { notes: [{ line: 'A', offset: 0 }] },     // R (octave lower)
+      { notes: [{ line: 'D', offset: 0 }] },     // 5 (root on D string)
+      { notes: [{ line: 'D', offset: 2 }] },     // 6
+      { notes: [{ line: 'G', offset: 0 }] },     // R
+      { notes: [{ line: 'G', offset: 4 }] },     // 3 (root on G = +4)
+      { notes: [{ line: 'B', offset: 0 }] },     // R
+      { notes: [{ line: 'B', offset: 4 }] },     // 3 (root on B = +4? actually +3.5 no, +4 = D, on B string D = 5th of E. For E: R=0 on B-2... let me recompute)
+      { notes: [{ line: 'e', offset: 0 }] },     // R
+      { notes: [{ line: 'e', offset: 4 }] },     // 3
+      { notes: [{ line: 'e', offset: 0 }] },     // R
     ],
-    'Db': [null, 4, 6, 4, 7, 4], // x46474
-    'Eb': [null, 6, 8, 6, 9, 4], // x68694
-    'F#': [null, 9, 11, 9, 12, 2], // x9-11-9-12-2
-    'Ab': [null, 11, 13, 11, 14, 2], // x11-13-11-14-2
   },
 ];
 
@@ -1077,22 +968,12 @@ function getProgressions(key) {
   // Chord symbols with quality from diatonic
   const M = ['M','m','m','M','M','m','dim'];
   const q = (i) => M[i];
-  // bVII of the key, spelled the way this key spells notes
-  const n = (from, semis) => {
-    const pc = (PC_MAP[from] + semis + 120) % 12;
-    const sharp = PC_NAMES[pc];
-    return isFlatKey(key) ? (SHARP_TO_FLAT[sharp] || sharp) : sharp;
-  };
-  const relMinor = vi;  // the vi degree is the relative minor root
   return [
     { name: 'I – IV – V', symbol: 'I–IV–V', chords: chordName(I,q(0)) + ' – ' + chordName(IV,q(3)) + ' – ' + chordName(V,q(4)), desc: 'Classic 3-chord progression' },
     { name: 'I – V – vi – IV', symbol: 'I–V–vi–IV', chords: chordName(I,q(0)) + ' – ' + chordName(V,q(4)) + ' – ' + chordName(vi,q(5)) + ' – ' + chordName(IV,q(3)), desc: 'Pop / "Axis" progression' },
     { name: 'ii – V – I', symbol: 'ii–V–I', chords: chordName(ii,q(1)) + ' – ' + chordName(V,q(4)) + ' – ' + chordName(I,q(0)), desc: 'Jazz cadence' },
     { name: 'I – vi – IV – V', symbol: 'I–vi–IV–V', chords: chordName(I,q(0)) + ' – ' + chordName(vi,q(5)) + ' – ' + chordName(IV,q(3)) + ' – ' + chordName(V,q(4)), desc: '50s progression / doo-wop' },
     { name: 'vi – IV – I – V', symbol: 'vi–IV–I–V', chords: chordName(vi,q(5)) + ' – ' + chordName(IV,q(3)) + ' – ' + chordName(I,q(0)) + ' – ' + chordName(V,q(4)), desc: 'Sensitive female chord progression' },
-    { name: 'I – iii – vi – IV', symbol: 'I–iii–vi–IV', chords: chordName(I,q(0)) + ' – ' + chordName(iii,q(2)) + ' – ' + chordName(vi,q(5)) + ' – ' + chordName(IV,q(3)), desc: 'Bright pop progression' },
-    { name: 'vi – ii – V – I', symbol: 'vi–ii–V–I', chords: chordName(vi,q(5)) + ' – ' + chordName(ii,q(1)) + ' – ' + chordName(V,q(4)) + ' – ' + chordName(I,q(0)), desc: 'Jazz turnaround' },
-    { name: 'i – VII – IV – V', symbol: 'i–VII–IV–V', chords: chordName(relMinor,'m') + ' – ' + chordName(n(I,-2),'M') + ' – ' + chordName(IV,q(3)) + ' – ' + chordName(V,q(4)), desc: 'Andalusian cadence (borrowed from the minor key)' },
     { name: '12-bar blues', symbol: 'I–IV–V', chords: chordName(I,q(0)) + ' | ' + chordName(IV,q(3)) + ' | ' + chordName(I,q(0)) + ' | ' + chordName(I,q(0)) + ' | ' + chordName(IV,q(3)) + ' | ' + chordName(IV,q(3)) + ' | ' + chordName(I,q(0)) + ' | ' + chordName(I,q(0)) + ' | ' + chordName(V,q(4)) + ' | ' + chordName(IV,q(3)) + ' | ' + chordName(I,q(0)) + ' | ' + chordName(V,q(4)), desc: 'Standard 12-bar blues' },
   ];
 }
@@ -1107,7 +988,7 @@ function renderKeyPanel(key) {
   const secondary = getSecondaryChords(key);
   const progressions = getProgressions(key);
 
-  const scalesToShow = ['major', 'naturalMinor', 'majorPentatonic', 'minorPentatonic', 'blues', 'harmonicMinor', 'melodicMinor', 'dorian', 'phrygian', 'lydian', 'mixolydian'];
+  const scalesToShow = ['major', 'naturalMinor', 'majorPentatonic', 'minorPentatonic', 'blues', 'harmonicMinor', 'dorian', 'mixolydian'];
 
   const sectionHeader = (n, title, desc) => `
     <div class="flex items-baseline gap-3 mb-3 mt-6">
@@ -1204,12 +1085,7 @@ function renderKeyPanel(key) {
         Harmonic minor: <span class="font-mono">1 2 b3 4 5 b6 7</span> ·
         Major pentatonic: <span class="font-mono">1 2 3 5 6</span> ·
         Minor pentatonic: <span class="font-mono">1 b3 4 5 b7</span> ·
-        Blues: <span class="font-mono">1 b3 4 b5 5 b7</span> ·
-        Melodic minor: <span class="font-mono">1 2 b3 4 5 6 7</span> ·
-        Dorian: <span class="font-mono">1 2 b3 4 5 6 b7</span> ·
-        Phrygian: <span class="font-mono">1 b2 b3 4 5 b6 b7</span> ·
-        Lydian: <span class="font-mono">1 2 3 #4 5 6 7</span> ·
-        Mixolydian: <span class="font-mono">1 2 3 4 5 6 b7</span>
+        Blues: <span class="font-mono">1 b3 4 b5 5 b7</span>
       </div>
     </div>
   `;
@@ -1225,10 +1101,6 @@ function buildKeyTabs() {
     btn.dataset.key = key;
     btn.onclick = () => switchKey(key);
     tabs.appendChild(btn);
-    'Db': [null, 4, 6, 4, 7, 4], // x46474
-    'Eb': [null, 6, 8, 6, 9, 4], // x68694
-    'F#': [null, 9, 11, 9, 12, 2], // x9-11-9-12-2
-    'Ab': [null, 11, 13, 11, 14, 2], // x11-13-11-14-2
   }
 }
 
@@ -1280,10 +1152,6 @@ function closeScaleModal() {
   if (body) body.innerHTML = '';
   if (scaleModalLastFocus && typeof scaleModalLastFocus.focus === 'function') {
     scaleModalLastFocus.focus();
-    'Db': [null, 4, 6, 4, 7, 4], // x46474
-    'Eb': [null, 6, 8, 6, 9, 4], // x68694
-    'F#': [null, 9, 11, 9, 12, 2], // x9-11-9-12-2
-    'Ab': [null, 11, 13, 11, 14, 2], // x11-13-11-14-2
   }
   scaleModalLastFocus = null;
 }
@@ -1422,10 +1290,6 @@ function getChordPositions(rootName, quality, fretStart = 0, fretEnd = 14) {
         isRoot: degreeIdx === 0,
       });
     }
-    'Db': [null, 4, 6, 4, 7, 4], // x46474
-    'Eb': [null, 6, 8, 6, 9, 4], // x68694
-    'F#': [null, 9, 11, 9, 12, 2], // x9-11-9-12-2
-    'Ab': [null, 11, 13, 11, 14, 2], // x11-13-11-14-2
   }
   return positions;
 }
@@ -1492,10 +1356,6 @@ function renderChordNeckCard(key, rootName, quality, opts = {}) {
         </div>
         <div class="fb px-2 py-2 overflow-x-auto">${svg}</div>
       </div>`;
-    'Db': [null, 4, 6, 4, 7, 4], // x46474
-    'Eb': [null, 6, 8, 6, 9, 4], // x68694
-    'F#': [null, 9, 11, 9, 12, 2], // x9-11-9-12-2
-    'Ab': [null, 11, 13, 11, 14, 2], // x11-13-11-14-2
   }
 
   const chips = names.map((nm, i) => {
