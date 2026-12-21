@@ -235,6 +235,23 @@ const SCALE_FORMULAS = {
 
 const DIATONIC_DEGREES = ['I', 'ii', 'iii', 'IV', 'V', 'vi', 'vii\u00b0'];
 
+// Which letter name each scale degree uses. The accidental is worked out from
+// the pitch, so scales spell correctly in every key (C minor = C D Eb F G Ab Bb,
+// F# lydian = F# G# A# B# C# D# E#).
+const SCALE_LETTERS = {
+  major:           [0, 1, 2, 3, 4, 5, 6],
+  naturalMinor:    [0, 1, 2, 3, 4, 5, 6],
+  harmonicMinor:   [0, 1, 2, 3, 4, 5, 6],
+  melodicMinor:    [0, 1, 2, 3, 4, 5, 6],
+  majorPentatonic: [0, 1, 2, 4, 5],
+  minorPentatonic: [0, 2, 3, 4, 6],
+  blues:           [0, 2, 3, 4, 5, 6],
+  dorian:          [0, 1, 2, 3, 4, 5, 6],
+  phrygian:        [0, 1, 2, 3, 4, 5, 6],
+  lydian:          [0, 1, 2, 3, 4, 5, 6],
+  mixolydian:      [0, 1, 2, 3, 4, 5, 6],
+};
+
 const MAJOR_TRIADS =  ['M',  'm',  'm',  'M',  'M',  'm',  'dim'];
 const MAJOR_7THS =    ['maj7','m7','m7','maj7','7','m7','m7b5'];
 
@@ -421,13 +438,7 @@ const PC_NAMES = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
 function noteToPC(note) { return PC_MAP[note]; }
 function isFlatKey(key) { return FLAT_KEYS.has(key); }
 
-// A couple of keys need a spelled-out sharp the generic table can't guess
-// (F# major's 7th degree is E#, not F).
-const KEY_SPELLING = { 'F#': { 5: 'E#' } };
-
 function pcToName(pc, key) {
-  const override = KEY_SPELLING[key] && KEY_SPELLING[key][pc];
-  if (override) return override;
   const sharpName = PC_NAMES[pc];
   if (isFlatKey(key)) {
     return SHARP_TO_FLAT[sharpName] || sharpName;
@@ -440,6 +451,9 @@ function getScalePositions(key, scaleName, fretStart = 0, fretEnd = 14) {
   if (!intervals) return [];
   const rootPC = noteToPC(key);
   const allowedPCs = new Set(intervals.map(i => (rootPC + i) % 12));
+  // Spelled name for each pitch class of this scale in this key.
+  const nameByPC = {};
+  scaleNoteNames(key, scaleName).forEach((nm, i) => { nameByPC[(rootPC + intervals[i]) % 12] = nm; });
 
   const positions = [];
   for (let s = 0; s < 6; s++) {
@@ -447,7 +461,7 @@ function getScalePositions(key, scaleName, fretStart = 0, fretEnd = 14) {
       const midi = STANDARD_TUNING[s] + f;
       const pc = midi % 12;
       if (allowedPCs.has(pc)) {
-        const noteName = pcToName(pc, key);
+        const noteName = nameByPC[pc] || pcToName(pc, key);
         const semitoneFromRoot = (pc - rootPC + 12) % 12;
         const scaleStep = intervals.indexOf(semitoneFromRoot);
         positions.push({
@@ -781,7 +795,7 @@ function renderScaleCard(key, scaleName, opts = {}) {
   const rootPC = noteToPC(key);
   const sc = opts.scale || 1;
 
-  const noteNames = intervals.map(i => pcToName((rootPC + i) % 12, key));
+  const noteNames = scaleNoteNames(key, scaleName);
   const noteChips = noteNames.map((nm, i) => {
     const isRoot = i === 0;
     const chipSize = sc > 1 ? 'min-w-[56px] h-14 px-3 text-base' : 'min-w-[28px] h-7 px-1.5 text-[11px]';
@@ -1293,6 +1307,15 @@ function parseNoteName(name) {
 function noteToPCSafe(name) {
   const { letter, acc } = parseNoteName(name);
   return (LETTER_PC[letter] + acc + 12) % 12;
+}
+
+// Spell a scale degree: the letter comes from the root, the accidental from
+// the interval. Same routine the chord-tone maps use.
+function scaleNoteNames(rootName, scaleName) {
+  const intervals = SCALE_INTERVALS[scaleName];
+  const steps = SCALE_LETTERS[scaleName];
+  if (!intervals || !steps) return [];
+  return intervals.map((semi, i) => spellChordTone(rootName, steps[i], semi));
 }
 
 // Spell every tone from the chord root: the letter comes from the root,
