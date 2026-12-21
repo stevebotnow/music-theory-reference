@@ -245,7 +245,7 @@ const SCALE_LETTERS = {
   melodicMinor:    [0, 1, 2, 3, 4, 5, 6],
   majorPentatonic: [0, 1, 2, 4, 5],
   minorPentatonic: [0, 2, 3, 4, 6],
-  blues:           [0, 2, 3, 4, 5, 6],
+  blues:           [0, 2, 3, 4, 4, 6],
   dorian:          [0, 1, 2, 3, 4, 5, 6],
   phrygian:        [0, 1, 2, 3, 4, 5, 6],
   lydian:          [0, 1, 2, 3, 4, 5, 6],
@@ -543,7 +543,7 @@ function renderFretboard(positions, opts = {}) {
     svg += `<circle class="${cls}" cx="${x}" cy="${y}" r="${r}"${dotStyle}${op} />`;
 
     // Label inside dot: every dot shows the actual note name (C, D, E, F#, etc.)
-    const labelTxt = pos.noteName ? pos.noteName.replace('b', '♭').replace('#', '♯') : '';
+    const labelTxt = pos.noteName ? pos.noteName.replace(/b/g, '♭').replace(/#/g, '♯') : '';
     if (labelTxt) {
       const labelCls = pos.hollow ? 'notelabel chord-hollow' : 'notelabel';
       const labelStyle = pos.dotVar ? ` style="--dot:${pos.dotVar}"` : '';
@@ -1291,7 +1291,7 @@ const REACH_TIERS = [
 ];
 
 function noteLabel(name) {
-  return name.replace('b', '♭').replace('#', '♯');
+  return name.replace(/b/g, '♭').replace(/#/g, '♯');
 }
 
 function parseNoteName(name) {
