@@ -764,7 +764,7 @@ function renderChordCard(c, opts = {}) {
 function renderSecondaryChordCard(c) {
   const voicing = voicingFor(c.root, c.quality || 'M');
   return `
-    <div class="flex flex-col items-center gap-1 px-3 py-2 bg-slate-50 dark:bg-slate-900/60 rounded-lg border border-slate-200 dark:border-slate-800 min-w-[112px]">
+    <div class="chord-box flex flex-col items-center gap-1 px-3 py-2 bg-slate-50 dark:bg-slate-900/60 rounded-lg border border-slate-200 dark:border-slate-800 min-w-[112px]">
       <div class="font-mono text-[11px] font-bold text-slate-500 dark:text-slate-400">${c.label}</div>
       <div class="h-[104px] flex items-center justify-center">
         ${voicing ? renderChordDiagram(voicing) : `<div class="text-xs text-slate-400">—</div>`}
